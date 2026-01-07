@@ -4,6 +4,8 @@ import path from "path";
 
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
+//import { connect } from "http2";
+import { connectDB } from "./lib/db.js";
 
 dotenv.config()
 
@@ -23,4 +25,22 @@ if(process.env.NODE_ENV === "production") {
     })
 }
 
-app.listen(PORT, () => console.log("Server läuft auf Port: " + PORT));
+app.listen(PORT, () => {
+    console.log("Server running on port: " + PORT)
+    connectDB()
+});
+
+//Das hier sagt chat gpt statt dem kleinen Code Snippet oben:
+
+/**const startServer = async () => {
+    try {
+        await connectDB(); // wartet auf DB-Verbindung
+        app.listen(PORT, () => {
+            console.log("Server running on port: " + PORT);
+        });
+    } catch (err) {
+        console.error("Fehler beim Starten des Servers:", err);
+    }
+};
+
+startServer(); */
